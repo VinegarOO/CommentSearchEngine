@@ -1,0 +1,48 @@
+﻿<Window x:Class="CommentSearchEngine.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CommentSearchEngine"
+        mc:Ignorable="d"
+        Title="Пруфоискательинатор" Height="600" Width="1000"
+        WindowState="Maximized"
+        Name="Window">
+    <Grid Name="MainGrid" Margin="10" KeyUp="F1_Pressed">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="150"></RowDefinition>
+            <RowDefinition Height="20"></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="20"></RowDefinition>
+            <RowDefinition Height="20"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition Width="150"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Vertical" Grid.Column="1"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button Content="Искать в загруженном" Height="20"  
+                    Click="On_SearchInLoadPressed"></Button>
+                <Separator Margin="5" Visibility="Hidden"></Separator>
+                <Button Content="Искать" Height="20"  
+                    Click="On_SearchPressed"></Button>
+                <Separator Margin="5" Visibility="Hidden"></Separator>
+                <Button Content="Помощь" Height="20"  
+                    Click="On_HelpPressed"></Button>
+            </StackPanel>
+
+            <ScrollViewer Name="LinksScrollViewer" Grid.Column="0">
+                <TextBox Name="LinksTextBox" AcceptsReturn="True" 
+                         ToolTip="Введите ссылки на исследуемые страницы по одной на строку"></TextBox>
+            </ScrollViewer>
+        </Grid>
+        <TextBox Name="SearchRequestTextBox" Grid.Row="1" ToolTip="Введите поисковый запрос"></TextBox>
+        <ScrollViewer Name="CommentsScrollViewer" Grid.Row="2">
+            <StackPanel Name="CommentsStackPanel" Orientation="Vertical"></StackPanel>
+        </ScrollViewer>
+        <TextBlock Name="ProcessLogLabel" VerticalAlignment="Bottom" Grid.Row="3" Text="Ожидание"></TextBlock>
+        <TextBlock Name="ProcessProgressLabel" Grid.Row="4" Height="20" HorizontalAlignment="Left"></TextBlock>
+    </Grid>
+</Window>

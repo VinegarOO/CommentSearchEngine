@@ -1,0 +1,48 @@
+﻿<Window x:Class="CommentSearchEngine.Help"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CommentSearchEngine"
+        mc:Ignorable="d"
+        Title="Help" Height="450" Width="800"
+        MaxWidth="800">
+    <Grid>
+        <ScrollViewer>
+            <StackPanel Orientation="Vertical">
+                <TextBlock TextWrapping="Wrap">
+                    Итак, вы ищите помощи, позвольте мне помочь вам. <LineBreak />
+                    Всего в программе вам доступны 2 кнопки: <LineBreak />
+                    - Помощь (вы с ней уже знакомы) <LineBreak />
+                    - Искать <LineBreak />
+                    - Искать в загруженном <LineBreak /> <LineBreak />
+                    1) <Run FontWeight="Bold">Искать</Run> <LineBreak />
+                    Тут все довольно просто. Сперва нужно в верхнее поле поместить ссылки на страницы пользователей 
+                    и работ среди которых вы хотите провести поиск.
+                </TextBlock>
+                <Image Source="/Images/Links_Image.png" MaxWidth="800" HorizontalAlignment="Left"></Image>
+                <TextBlock TextWrapping="Wrap">
+                    Затем нужно ввести искомое слово или словосочетание в поле ниже.
+                </TextBlock>
+                <Image Source="/Images/Search_Image.png" MaxWidth="800" HorizontalAlignment="Left"></Image>
+                <TextBlock TextWrapping="Wrap">
+                    Дальше нужно только нажать "Искать" и программа сама загрузит все комментарии, 
+                    а затем найдет те, где встречается искомое.
+                </TextBlock>
+                <Image Source="/Images/Result_Image.png" MaxWidth="800" HorizontalAlignment="Left"></Image>
+                <TextBlock TextWrapping="Wrap">
+                    <LineBreak /> <LineBreak />
+                    2) <Run FontWeight="Bold">Искать в загруженном</Run> <LineBreak />
+                    Здесь все не намного сложнее. Если вы уже выполняли обычный поиск, 
+                    то заметили что на загрузку комментариев тратится много времени.
+                    Чтобы этого избежать и существует возможность поиска в уже загруженных
+                    комментариях. Нужно только изменить поисковый запрос и нажать
+                    "Искать в загруженном". <LineBreak />
+                    Осторожно, программа помнит только те ссылки, что были загружены последними.
+                    Если вы измените ссылки и выполните обычный поиск, то следующий поиск 
+                    среди загруженного будет искать уже в новых комментариях.
+                </TextBlock>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
